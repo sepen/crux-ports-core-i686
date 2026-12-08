@@ -1,0 +1,67 @@
+name: upstream-check
+
+# Compares the overlay against upstream CRUX core every day.
+# Keeps one open issue whose body is the current status (outdated ports),
+# and comments on it whenever upstream moved: new/removed ports and commits.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  OVERLAY_BRANCH: '3.8'
+  UPSTREAM_URL: https://git.crux.nu/ports/core.git
+  UPSTREAM_BRANCH: '3.8'
+  COMMIT_URL: 'https://git.crux.nu/ports/core.git/commit/?id=%s'
+  ISSUE_TITLE: 'Upstream sync report (3.8)'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v4
+        with:
+          path: self
+
+      - name: Checkout overlay
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.OVERLAY_BRANCH }}
+          path: overlay
+
+      - name: Clone upstream
+        run: git clone -q --filter=blob:none --single-branch -b "$UPSTREAM_BRANCH" "$UPSTREAM_URL" upstream
+
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          issue=$(gh issue list --state open --limit 100 --json number,title \
+                    -q '.[] | "\(.number)\t\(.title)"' | awk -F'\t' -v t="$ISSUE_TITLE" '$2==t {print $1; exit}')
+
+          since=""
+          if [ -n "$issue" ]; then
+            since=$(gh issue view "$issue" --json body -q .body | sed -n 's/.*<!-- upstream-head: \([0-9a-f]*\) -->.*/\1/p' | tail -1)
+          fi
+
+          bash self/.github/scripts/upstream-check.sh overlay upstream "$since" > report.md
+          # Status part only (no changes section) for the issue body
+          bash self/.github/scripts/upstream-check.sh overlay upstream > status.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -z "$issue" ]; then
+            gh issue create --title "$ISSUE_TITLE" --body-file status.md
+          else
+            gh issue edit "$issue" --body-file status.md
+            if grep -q '^## Upstream changes' report.md; then
+              sed -n '/^## Upstream changes/,$p' report.md | grep -v '^<!-- upstream-head' > changes.md
+              gh issue comment "$issue" --body-file changes.md
+            fi
+          fi
