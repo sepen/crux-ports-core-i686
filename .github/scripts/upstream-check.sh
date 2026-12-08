@@ -10,8 +10,9 @@
 #                 what changed upstream since then (new, removed and updated ports)
 #
 # Optional environment:
-#   COMMIT_URL    printf template to link upstream commits, e.g.
-#                 'https://git.crux.nu/ports/core.git/commit/?id=%s'
+#   COMMIT_URL         printf template to link upstream commits, e.g.
+#                      'https://git.crux.nu/ports/core.git/commit/?id=%s'
+#   DIFF_BUDGET        max characters of Pkgfile diffs in the report (default 45000, 0 = no limit)
 #
 # Prints a Markdown report on stdout. The last line is a marker with the
 # upstream HEAD, '<!-- upstream-head: SHA -->', to pass as SINCE_SHA next time.
@@ -21,6 +22,7 @@ set -euo pipefail
 OVERLAY=$1
 UPSTREAM=$2
 SINCE=${3:-}
+DIFF_BUDGET=${DIFF_BUDGET:-45000}
 
 pkgver() {
 	# version-release of a Pkgfile
@@ -41,11 +43,22 @@ commit_link() {
 	fi
 }
 
+anchor() {
+	# GitHub heading slug of "Diff: PORT"
+	echo "diff $1" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9 _-' | tr ' ' '-'
+}
+
+pkgfile_diff() {
+	# Pkgfile diff of one port, overlay -> upstream
+	diff -u --label "overlay/$1/Pkgfile" --label "upstream/$1/Pkgfile" \
+		"$OVERLAY/$1/Pkgfile" "$UPSTREAM/$1/Pkgfile" || true
+}
+
 overlay_ports=$(cd "$OVERLAY" && for d in */; do [ -f "$d/Pkgfile" ] && echo "${d%/}"; done || true)
 head_sha=$(git -C "$UPSTREAM" rev-parse HEAD)
 
 # --- Status of the overlaid ports ------------------------------------------
-outdated="" ahead="" gone=""
+outdated="" ahead="" gone="" diffed=""
 for p in $overlay_ports; do
 	ov=$(pkgver "$OVERLAY/$p/Pkgfile")
 	if [ ! -f "$UPSTREAM/$p/Pkgfile" ]; then
@@ -54,10 +67,12 @@ for p in $overlay_ports; do
 	fi
 	uv=$(pkgver "$UPSTREAM/$p/Pkgfile")
 	[ "$ov" = "$uv" ] && continue
+	diffed+="$p "
+	link="[diff](#$(anchor "$p"))"
 	if [ "$(printf '%s\n%s\n' "$ov" "$uv" | sort -V | tail -1)" = "$uv" ]; then
-		outdated+="| \`$p\` | $ov | **$uv** |"$'\n'
+		outdated+="| \`$p\` | $ov | **$uv** | $link |"$'\n'
 	else
-		ahead+="| \`$p\` | $ov | $uv |"$'\n'
+		ahead+="| \`$p\` | $ov | $uv | $link |"$'\n'
 	fi
 done
 
@@ -68,16 +83,16 @@ echo
 if [ -n "$outdated" ]; then
 	echo "### Outdated: upstream has a newer version"
 	echo
-	echo "| Port | Overlay | Upstream |"
-	echo "|---|---|---|"
+	echo "| Port | Overlay | Upstream | Diff |"
+	echo "|---|---|---|---|"
 	printf '%s' "$outdated"
 	echo
 fi
 if [ -n "$ahead" ]; then
 	echo "### Overlay ahead of upstream"
 	echo
-	echo "| Port | Overlay | Upstream |"
-	echo "|---|---|---|"
+	echo "| Port | Overlay | Upstream | Diff |"
+	echo "|---|---|---|---|"
 	printf '%s' "$ahead"
 	echo
 fi
@@ -90,6 +105,32 @@ fi
 if [ -z "$outdated$ahead$gone" ]; then
 	echo "All overlaid ports match upstream."
 	echo
+fi
+
+# --- Pkgfile diff of each port that differs, overlay -> upstream -----------
+if [ -n "$diffed" ]; then
+	echo "## Pkgfile diffs (overlay → upstream)"
+	echo
+	used=0
+	for p in $diffed; do
+		d=$(pkgfile_diff "$p")
+		echo "### Diff: $p"
+		echo
+		if [ "$DIFF_BUDGET" -gt 0 ] && [ $((used + ${#d})) -gt "$DIFF_BUDGET" ]; then
+			echo "Too long for this report."
+			echo
+			continue
+		fi
+		used=$((used + ${#d}))
+		echo "<details><summary>Pkgfile</summary>"
+		echo
+		echo '````diff'
+		printf '%s\n' "$d"
+		echo '````'
+		echo
+		echo "</details>"
+		echo
+	done
 fi
 
 # --- What changed upstream since the previous check -------------------------
