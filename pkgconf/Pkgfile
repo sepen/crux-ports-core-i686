@@ -5,27 +5,27 @@
 # Depends on:
 
 name=pkgconf
-version=3.0.7
+version=3.0.11
 release=1
 source=(https://distfiles.ariadne.space/pkgconf/pkgconf-$version.tar.xz
-  i686-unknown-linux-gnu.personality)
+    i686-unknown-linux-gnu.personality)
 
 build() {
-  meson setup build $name-$version \
-    --prefix=/usr \
-    --buildtype=plain \
-    --wrap-mode=nodownload \
-    -D b_lto=true \
-    -D b_pie=true
-  meson compile -C build -j ${JOBS:-1}
-  DESTDIR=$PKG meson install -C build
+    meson setup build $name-$version \
+        --prefix=/usr \
+        --buildtype=plain \
+        --wrap-mode=nodownload \
+        -D b_lto=true \
+        -D b_pie=true
+    meson compile -C build -j ${JOBS:-1}
+    DESTDIR=$PKG meson install -C build
   
-  install -Dt $PKG/usr/share/pkgconfig/personality.d -m644 \
-    i686-unknown-linux-gnu.personality
-  ln -s pkgconf $PKG/usr/bin/i686-unknown-linux-gnu-pkg-config
-  ln -s pkgconf $PKG/usr/bin/pkg-config
+    install -Dt $PKG/usr/share/pkgconfig/personality.d -m644 \
+        i686-unknown-linux-gnu.personality
+    ln -s pkgconf $PKG/usr/bin/i686-unknown-linux-gnu-pkg-config
+    ln -s pkgconf $PKG/usr/bin/pkg-config
   
-  ln -s pkgconf.1 $PKG/usr/share/man/man1/pkg-config.1
+    ln -s pkgconf.1 $PKG/usr/share/man/man1/pkg-config.1
   
-  rm -rf $PKG/usr/share/doc
+    rm -rf $PKG/usr/share/doc
 }
