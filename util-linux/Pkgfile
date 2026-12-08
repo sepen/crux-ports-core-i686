@@ -5,10 +5,9 @@
 # Depends on: eudev file libcap-ng linux-pam sqlite3
 
 name=util-linux
-version=2.42
+version=2.42.4
 release=1
-source=(https://www.kernel.org/pub/linux/utils/$name/v${version:0:4}/$name-$version.tar.xz
-        bits)
+source=(https://www.kernel.org/pub/linux/utils/$name/v${version:0:4}/$name-$version.tar.xz)
 
 build() {
     meson setup $name-$version build \
