@@ -651,6 +651,10 @@ lrwxrwxrwx	root/root	usr/share/man/man3/BIO_new_socket.3ssl.gz -> BIO_s_socket.3
 lrwxrwxrwx	root/root	usr/share/man/man3/BIO_new_ssl.3ssl.gz -> BIO_f_ssl.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/BIO_new_ssl_connect.3ssl.gz -> BIO_f_ssl.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/BIO_next.3ssl.gz -> BIO_find_type.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/BIO_nread.3ssl.gz -> BIO_s_bio.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/BIO_nread0.3ssl.gz -> BIO_s_bio.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/BIO_nwrite.3ssl.gz -> BIO_s_bio.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/BIO_nwrite0.3ssl.gz -> BIO_s_bio.3ssl.gz
 -rw-r--r--	root/root	usr/share/man/man3/BIO_parse_hostserv.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/BIO_pending.3ssl.gz -> BIO_ctrl.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/BIO_pop.3ssl.gz -> BIO_push.3ssl.gz
@@ -1086,10 +1090,12 @@ lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_mem_leaks.3ssl.gz -> OPENSSL_mall
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_mem_leaks_cb.3ssl.gz -> OPENSSL_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_mem_leaks_fp.3ssl.gz -> OPENSSL_malloc.3ssl.gz
 -rw-r--r--	root/root	usr/share/man/man3/CRYPTO_memcmp.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_memdup.3ssl.gz -> OPENSSL_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_new_ex_data.3ssl.gz -> CRYPTO_get_ex_new_index.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_realloc.3ssl.gz -> OPENSSL_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_realloc_array.3ssl.gz -> OPENSSL_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_realloc_fn.3ssl.gz -> OPENSSL_malloc.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_secure_actual_size.3ssl.gz -> OPENSSL_secure_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_secure_allocated.3ssl.gz -> OPENSSL_secure_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_secure_calloc.3ssl.gz -> OPENSSL_secure_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/CRYPTO_secure_clear_free.3ssl.gz -> OPENSSL_secure_malloc.3ssl.gz
@@ -2705,6 +2711,8 @@ lrwxrwxrwx	root/root	usr/share/man/man3/MDC2.3ssl.gz -> MDC2_Init.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/MDC2_Final.3ssl.gz -> MDC2_Init.3ssl.gz
 -rw-r--r--	root/root	usr/share/man/man3/MDC2_Init.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/MDC2_Update.3ssl.gz -> MDC2_Init.3ssl.gz
+-rw-r--r--	root/root	usr/share/man/man3/NAME_CONSTRAINTS_check.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/NAME_CONSTRAINTS_check_CN.3ssl.gz -> NAME_CONSTRAINTS_check.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/NAME_CONSTRAINTS_free.3ssl.gz -> X509_dup.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/NAME_CONSTRAINTS_new.3ssl.gz -> X509_dup.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/NAMING_AUTHORITY.3ssl.gz -> ADMISSIONS.3ssl.gz
@@ -2875,6 +2883,7 @@ lrwxrwxrwx	root/root	usr/share/man/man3/OPENSSL_VERSION_PRE_RELEASE.3ssl.gz -> O
 lrwxrwxrwx	root/root	usr/share/man/man3/OPENSSL_VERSION_TEXT.3ssl.gz -> OpenSSL_version.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/OPENSSL_aligned_alloc.3ssl.gz -> OPENSSL_malloc.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/OPENSSL_aligned_alloc_array.3ssl.gz -> OPENSSL_malloc.3ssl.gz
+-rw-r--r--	root/root	usr/share/man/man3/OPENSSL_armcap.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/OPENSSL_atexit.3ssl.gz -> OPENSSL_init_crypto.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/OPENSSL_buf2hexstr.3ssl.gz -> OPENSSL_hexchar2int.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/OPENSSL_buf2hexstr_ex.3ssl.gz -> OPENSSL_hexchar2int.3ssl.gz
@@ -4761,6 +4770,7 @@ lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_EVENT_HANDLING_MODE_EXPLICIT.3
 lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_EVENT_HANDLING_MODE_IMPLICIT.3ssl.gz -> SSL_get_value_uint.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_EVENT_HANDLING_MODE_INHERIT.3ssl.gz -> SSL_get_value_uint.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_QUIC_IDLE_TIMEOUT.3ssl.gz -> SSL_get_value_uint.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_QUIC_MAX_PENDING_CONNS.3ssl.gz -> SSL_get_value_uint.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_QUIC_STREAM_BIDI_LOCAL_AVAIL.3ssl.gz -> SSL_get_value_uint.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_QUIC_STREAM_BIDI_REMOTE_AVAIL.3ssl.gz -> SSL_get_value_uint.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/SSL_VALUE_QUIC_STREAM_UNI_LOCAL_AVAIL.3ssl.gz -> SSL_get_value_uint.3ssl.gz
@@ -5318,6 +5328,8 @@ lrwxrwxrwx	root/root	usr/share/man/man3/USERNOTICE_free.3ssl.gz -> X509_dup.3ssl
 lrwxrwxrwx	root/root	usr/share/man/man3/USERNOTICE_new.3ssl.gz -> X509_dup.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/X509V3_EXT_d2i.3ssl.gz -> X509V3_get_d2i.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/X509V3_EXT_i2d.3ssl.gz -> X509V3_get_d2i.3ssl.gz
+lrwxrwxrwx	root/root	usr/share/man/man3/X509V3_EXT_nconf.3ssl.gz -> X509V3_EXT_nconf_nid.3ssl.gz
+-rw-r--r--	root/root	usr/share/man/man3/X509V3_EXT_nconf_nid.3ssl.gz
 -rw-r--r--	root/root	usr/share/man/man3/X509V3_EXT_print.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/X509V3_EXT_print_fp.3ssl.gz -> X509V3_EXT_print.3ssl.gz
 lrwxrwxrwx	root/root	usr/share/man/man3/X509V3_add1_i2d.3ssl.gz -> X509V3_get_d2i.3ssl.gz

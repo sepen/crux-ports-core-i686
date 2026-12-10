@@ -5,10 +5,10 @@
 # Depends on:
 
 name=openssl
-version=3.6.2
+version=3.6.5
 release=1
 source=(https://github.com/openssl/openssl/releases/download/$name-$version/$name-$version.tar.gz
-        mksslcert.sh)
+    mksslcert.sh)
 
 build() {
     cd $name-$version
@@ -19,12 +19,12 @@ build() {
         --prefix=/usr \
         --libdir=lib \
         --openssldir=/etc/ssl \
-        disable-tests \
         linux-elf \
         no-ssl3-method  \
         shared \
         threads \
-        zlib
+        zlib \
+	disable-tests
 
     sed -e "s|-O3|$CFLAGS|" -e "s|-m32 -march=i686||g" -i Makefile
 
