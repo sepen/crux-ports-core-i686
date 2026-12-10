@@ -33,10 +33,10 @@ f:1ef2167b2a0f449a12259a38878115df:glibc/glibc-2.40-2.patch
 f:8ade3a1b3e11426f6c070daa3906c6f7:glibc/post-install
 f:f4e01568713a0304935202e827002deb:glibc/.footprint
 f:518de5e52f9166e58ed613a0d636e774:glibc/locale.gen.in
-f:3d91e87717c38dc8b083e060507bfc07:gcc/.md5sum
-f:12768ff22378d76132cb57c20e3c3497:gcc/Pkgfile
+f:70fa3636e07aac3ad00d7b941dfc5e73:gcc/.md5sum
+f:7fe382e2c1d9af10a1955ef15846325a:gcc/Pkgfile
 f:a617c4d3fa11e0c9410ac213eb061677:gcc/gcc-nocheck-fixincludes.patch
-f:8dd1b5e14e2b0a58cdbca4655febf2ff:gcc/.footprint
+f:6eea245d6060e1acadbdf4f913854e44:gcc/.footprint
 f:37173a681c2cd6621c436639de5f3f73:gcc/README
 f:da6b568b4df56143cd63438061ec637a:binutils/.md5sum
 f:88012d8c202ff46b0f93ad7e7dfe86f4:binutils/Pkgfile
