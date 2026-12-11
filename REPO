@@ -82,7 +82,7 @@ f:939e6f38e938a2ba615e76f40b504c79:ports/xorg.rsync
 f:69927e5d0ae5dc3455faeaac916c4db2:ports/xorg.pub
 f:98112aa4c284c522b2491a68480acb3f:ncurses/.md5sum
 f:e9e5dd8075470b11b5d18dadd5d2770b:ncurses/Pkgfile
-f:9e3ce643618a002524aa69a161f6ef46:ncurses/.footprint
+f:4bc4dd7d1f2635c5b72b4e32bbe568ea:ncurses/.footprint
 f:db9f7740e4599b368c7315dd8f3a98ab:kmod/.md5sum
 f:173090351fdac009ce5212ec34afe939:kmod/Pkgfile
 f:e21e276d6d4a86c0e6f3e1837b7b0e3a:kmod/.footprint
