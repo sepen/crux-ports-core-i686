@@ -3,8 +3,8 @@
 # Maintainer: CRUX System Team, core-ports at crux dot nu
 
 name=ports
-version=1.6
-release=4
+version=1.7
+release=1
 
 source=(https://crux.nu/files/tools/ports/$name-$version.tar.gz
     core.pub opt.pub xorg.pub contrib.pub
