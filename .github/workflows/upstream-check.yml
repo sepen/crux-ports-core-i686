@@ -36,7 +36,7 @@ jobs:
           path: overlay
 
       - name: Clone upstream
-        run: git clone -q --filter=blob:none --single-branch -b "$UPSTREAM_BRANCH" "$UPSTREAM_URL" upstream
+        run: bash self/.github/scripts/clone-upstream.sh --filter=blob:none --single-branch -b "$UPSTREAM_BRANCH" "$UPSTREAM_URL" upstream
 
       - name: Report
         env:
